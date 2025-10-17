@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Корзина</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Корзина</h1>
+  <nav>
+    <a href="index.html" class="btn">Головна</a>
+    <a href="catalog.html" class="btn">Каталог</a>
+  </nav>
+</header>
+
+<main>
+  <section class="cart-section">
+    <h2>Ваші товари</h2>
+    <div id="cart-items"></div>
+    <p id="total-price"></p>
+
+    <h2>Дані для замовлення</h2>
+    <form id="order-form" action="send_order.php" method="POST">
+      <input type="text" name="fullname" placeholder="ФІО" required><br>
+      <input type="text" name="address" placeholder="Адреса" required><br>
+      <select name="payment" required>
+        <option value="">Спосіб оплати</option>
+        <option value="card">Картка</option>
+        <option value="cash">Готівка</option>
+      </select><br>
+      <input type="hidden" name="cart_data" id="cart_data">
+      <button type="submit" class="btn">Замовити</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Мій магазин</p>
+</footer>
+
+<script>
+  function renderCart() {
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const cartDiv = document.getElementById('cart-items');
+    const totalDiv = document.getElementById('total-price');
+    if(cart.length === 0){
+      cartDiv.innerHTML = "<p>Корзина порожня</p>";
+      totalDiv.innerHTML = "";
+    } else {
+      cartDiv.innerHTML = cart.map((item, index) => 
+        `<div style="margin-bottom:10px;">
+          <p>${index+1}. ${item.name} - ${item.price} грн 
+          <button onclick="removeFromCart(${index})" class="btn" style="padding:2px 5px; font-size:0.9em;">Видалити</button></p>
+        </div>`).join('');
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      totalDiv.innerHTML = `<strong>Загальна сума: ${total} грн</strong>`;
+    }
+    document.getElementById('cart_data').value = JSON.stringify(cart);
+  }
+
+  function removeFromCart(index){
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    cart.splice(index, 1); // видаляємо товар
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart(); // оновлюємо корзину
+  }
+
+  renderCart();
+</script>
+</body>
+</html>

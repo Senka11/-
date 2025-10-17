@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Товар</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Деталі товару</h1>
+  <nav>
+    <a href="index.html" class="btn">Головна</a>
+    <a href="catalog.html" class="btn">Каталог</a>
+    <a href="cart.html" class="btn">Корзина</a>
+  </nav>
+</header>
+
+<main>
+  <section class="product-detail">
+    <h2 id="product-title">Товар</h2>
+
+    <div class="product-images">
+      <img id="product-img" src="" alt="Фото товару">
+    </div>
+
+    <p id="product-description">Опис товару...</p>
+    <p id="product-price">Ціна: ... грн</p>
+
+    <button class="btn" id="add-to-cart-btn">Додати в корзину</button>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Мій магазин</p>
+</footer>
+
+<script>
+  // Отримуємо id товару з параметра URL
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get('product');
+
+  // Дані всіх товарів
+  const products = {
+    "1": {
+      title: "Смартфон Модель 1",
+      img: "images/smartphone1.jpg",
+      description: "Супер смартфон з великим екраном та швидким процесором.",
+      price: 12000
+    },
+    "2": {
+      title: "Смартфон Модель 2",
+      img: "images/smartphone2.jpg",
+      description: "Сучасний смартфон з подвійною камерою.",
+      price: 14000
+    },
+    "3": {
+      title: "Смартфон Модель 3",
+      img: "images/smartphone3.jpg",
+      description: "Смартфон з великим акумулятором та швидкою зарядкою.",
+      price: 13000
+    }
+    // Можна додати інші товари
+  };
+
+  // Підставляємо дані товару на сторінку
+  if(products[productId]){
+    const product = products[productId];
+    document.getElementById("product-title").innerText = product.title;
+    document.getElementById("product-img").src = product.img;
+    document.getElementById("product-description").innerText = product.description;
+    document.getElementById("product-price").innerText = "Ціна: " + product.price + " грн";
+
+    // Кнопка додати в корзину
+    document.getElementById("add-to-cart-btn").addEventListener("click", () => {
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      cart.push({name: product.title, price: product.price, img: product.img});
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(product.title + " додано в корзину");
+    });
+  } else {
+    document.getElementById("product-title").innerText = "Товар не знайдено";
+    document.getElementById("product-img").style.display = "none";
+    document.getElementById("product-description").innerText = "";
+    document.getElementById("product-price").innerText = "";
+    document.getElementById("add-to-cart-btn").style.display = "none";
+  }
+</script>
+</body>
+</html>

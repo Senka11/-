@@ -1,0 +1,196 @@
+/* ===================== */
+/* Загальні стилі для всього сайту */
+/* ===================== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+/* ===================== */
+/* Шапка сайту */
+/* ===================== */
+header {
+  background-color: #333;
+  color: white;
+  padding: 10px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+}
+
+/* ===================== */
+/* Навігація */
+/* ===================== */
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+  padding: 5px 10px;
+  border: 1px solid white;
+  border-radius: 5px;
+  transition: background 0.3s, color 0.3s;
+}
+
+nav a:hover {
+  background-color: white;
+  color: #333;
+}
+
+/* ===================== */
+/* Каталог та підкаталог */
+/* ===================== */
+.catalog-section {
+  margin: 30px 20px;
+}
+
+.catalog-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.catalog {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.catalog .item {
+  background-color: white;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+  width: 180px;
+  transition: transform 0.3s;
+}
+
+.catalog .item:hover {
+  transform: translateY(-5px);
+}
+
+.catalog .item img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+/* Назва товару під картинкою */
+.catalog .item .item-name {
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 1em;
+}
+
+/* Кнопка під назвою */
+.catalog .item .btn {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  background-color: #333;
+  color: white;
+  padding: 7px 0;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.catalog .item .btn:hover {
+  background-color: #555;
+}
+
+/* ===================== */
+/* Детальна сторінка товару */
+/* ===================== */
+.product-detail {
+  max-width: 700px;
+  margin: 20px auto;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.product-detail h2 {
+  margin-bottom: 15px;
+}
+
+.product-images img {
+  width: 300px;
+  max-width: 80%;
+  margin: 10px;
+  border-radius: 5px;
+}
+
+/* ===================== */
+/* Сторінки "Про нас" та "Контакти" */
+/* ===================== */
+.about, .contact {
+  max-width: 600px;
+  margin: 20px auto;
+  background-color: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.about h2, .contact h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* ===================== */
+/* Кнопки загальні */
+/* ===================== */
+.btn {
+  background-color: #333;
+  color: white;
+  padding: 7px 15px;
+  text-decoration: none;
+  border-radius: 5px;
+  display: inline-block;
+  margin: 5px 0;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background-color: #555;
+}
+
+/* ===================== */
+/* Підвал сайту */
+/* ===================== */
+footer {
+  text-align: center;
+  padding: 10px;
+  background-color: #333;
+  color: white;
+  margin-top: 20px;
+}
+
+/* ===================== */
+/* Адаптивність */
+/* ===================== */
+@media (max-width: 768px) {
+  .catalog {
+    flex-direction: column;
+    align-items: center;
+  }
+  .product-images img {
+    width: 90%;
+  }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Підкаталог</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="category-title">Товари</h1>
+  <nav>
+    <a href="catalog.html" class="btn">Каталог</a>
+    <a href="cart.html" class="btn">Корзина</a>
+    <a href="index.html" class="btn">Головна</a>
+  </nav>
+</header>
+
+<main>
+  <section class="catalog-section">
+    <div class="catalog" id="category-items"></div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Мій магазин</p>
+</footer>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const category = params.get('category');
+
+  const productsData = {
+    "smartphones": [
+      {id: "1", name: "Набор телспинерів 8г", img: "images/phone1.jpg", price: 150},
+      {id: "2", name: "Набор телспинерів 12г", img: "images/phone2.jpg", price: 160},
+      {id: "3", name: "Набор телспинерів 15г", img: "images/phone3.jpg", price: 170}
+    ],
+    "laptops": [
+      {id: "4", name: "Колибалки", img: "images/laptop1.jpg", price: 25000},
+      {id: "5", name: "Вертушки", img: "images/laptop2.jpg", price: 27000}
+    ],
+    "accessories": [
+      {id: "6", name: "Беркінг Орбіт 110SP ", img: "images/accessory1.jpg", price: 1500},
+      {id: "7", name: "?", img: "images/accessory2.jpg", price: 220}
+    ]
+  };
+
+  document.getElementById("category-title").innerText = category ? category.charAt(0).toUpperCase() + category.slice(1) : "Товари";
+
+  const itemsDiv = document.getElementById("category-items");
+  if(category && productsData[category]){
+    itemsDiv.innerHTML = productsData[category].map(product => 
+      `<div class="item">
+        <img src="${product.img}" alt="${product.name}">
+        <a href="product.html?product=${product.id}" class="btn">${product.name}</a>
+      </div>`
+    ).join('');
+  } else {
+    itemsDiv.innerHTML = "<p>Категорія не знайдена</p>";
+  }
+</script>
+</body>
+</html>
